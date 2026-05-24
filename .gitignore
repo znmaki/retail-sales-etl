@@ -1,0 +1,22 @@
+# Entorno virtual — no se sube, cada quien lo crea con: python -m venv venv
+venv/
+
+# Archivos compilados de Python (se generan automáticamente al correr el código)
+__pycache__/
+*.pyc
+*.pyo
+
+# Datos generados por el pipeline (se crean al correr preparar_datos.py y main_v2.py)
+data/raw/
+data/output/
+data/processed/
+
+# Logs (se generan en cada ejecución)
+logs/
+
+# Variables de entorno — puede contener tokens o rutas sensibles
+.env
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db

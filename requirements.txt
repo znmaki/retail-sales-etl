@@ -1,0 +1,38 @@
+# ============================================================
+# requirements.txt - Dependencias del Proyecto ETL de Ventas
+# ============================================================
+#
+# Para instalar SOLO en este proyecto (entorno local aislado):
+#   python -m venv venv
+#   venv\Scripts\activate        (Windows)
+#   pip install -r requirements.txt
+#
+# Cada librería está justificada con su propósito en este ETL.
+# ============================================================
+
+# pandas: La librería principal para manipulación de datos tabulares.
+# Es el "motor" del ETL: permite leer CSV/Excel, limpiar, transformar
+# y calcular KPIs sobre DataFrames de forma eficiente y legible.
+# Alternativa descartada: procesamiento manual con listas (muy verboso y lento).
+pandas==2.2.2
+
+# sqlalchemy: Manejo de bases de datos relacionales desde Python.
+# Usamos su motor (engine) para conectar con SQLite y ejecutar
+# operaciones de lectura/escritura sin escribir SQL crudo a mano.
+# Alternativa descartada: sqlite3 nativo (menos flexible para escalar a otros motores).
+sqlalchemy==2.0.30
+
+# requests: Llamadas HTTP para consumir la API de tipo de cambio.
+# Es la librería estándar para hacer peticiones REST en Python.
+# Alternativa descartada: urllib (más verbosa y de bajo nivel).
+requests==2.32.3
+
+# python-dotenv: Carga variables de entorno desde un archivo .env.
+# Permite separar configuración sensible (URLs, tokens) del código fuente.
+# Alternativa descartada: hardcodear valores (mala práctica de seguridad).
+python-dotenv==1.0.1
+
+# openpyxl: Motor para leer y escribir archivos Excel (.xlsx).
+# pandas lo usa internamente cuando hace pd.read_excel() o df.to_excel().
+# Sin esta librería, pandas no puede abrir archivos .xlsx.
+openpyxl==3.1.2
